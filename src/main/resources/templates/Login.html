@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3e5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px #b39ddb;
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 {
+            color: #6a1b9a;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .btn-purple {
+            background-color: #ba68c8;
+            border: none;
+        }
+        .btn-purple:hover {
+            background-color: #ab47bc;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm" style="background-color: purple;">
+    <div class="container-fluid">
+        <span class="navbar-brand text-white">☕ Café Beans Admin</span>
+        <a class="btn btn-light" href="/Home">Back</a>
+    </div>
+</nav>
+
+<form th:action="@{/Login}" th:object="${User_dto}" method="post">
+    <div class="login-box">
+        <h2>ADMIN LOGIN PAGE</h2>
+
+        <!-- Success Message -->
+        <div th:if="${msg}" class="alert alert-success text-center">
+            <span th:text="${msg}"></span>
+        </div>
+
+        <!-- Error Message -->
+        <div th:if="${err}" class="alert alert-danger text-center">
+            <span th:text="${err}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">USERNAME:</label>
+            <input type="text" th:field="*{name}" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">PASSWORD:</label>
+            <input type="password" th:field="*{password}" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-purple w-100 text-white">
+            LOGIN
+        </button>
+
+        <br><br>
+
+        <a href="/Signup" class="btn btn-purple w-100 text-white text-center">
+            SIGNUP
+        </a>
+    </div>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

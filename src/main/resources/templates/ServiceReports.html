@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Service Reports</title>
+<style>
+table { 
+width:100%; 
+border-collapse:collapse;
+ }
+th, td { 
+border:1px solid #000;
+ padding:8px; 
+ text-align:center;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #f5f5f5;
+}
+
+.brand {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.back-btn {
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid black;
+    border-radius: 5px;
+    color: black;
+    font-weight: bold;
+}
+
+.back-btn:hover {
+    background-color: black;
+    color: white;
+}
+  
+</style>
+</head>
+<body>
+<nav class="top-bar">
+    <span class="brand">☕ Cafe Beans</span>
+    <a href="/Admin" class="back-btn">Back</a>
+</nav>
+
+<h2>🛠️ Service Reports</h2>
+
+<form method="get" action="/ServiceReports">
+    Start Date:
+    <input type="datetime-local" name="startDate">
+    End Date:
+    <input type="datetime-local" name="endDate">
+    <button type="submit">Generate</button>
+</form>
+
+<table>
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Order ID</th>
+    <th>Staff</th>
+    <th>Status</th>
+    <th>Service Time (min)</th>
+    <th>Order Date</th>
+    <th>Completion</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:each="s : ${reportList}">
+    <td th:text="${s.id}"></td>
+    <td th:text="${s.orderId}"></td>
+    <td th:text="${s.staffId}"></td>
+    <td th:text="${s.status}"></td>
+    <td th:text="${s.serviceTimeMinutes}"></td>
+    <td th:text="${s.orderDate}"></td>
+    <td th:text="${s.completionTime}"></td>
+</tr>
+
+<tr th:if="${#lists.isEmpty(reportList)}">
+    <td colspan="7">No Records Found</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>

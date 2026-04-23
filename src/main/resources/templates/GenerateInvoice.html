@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice - Cafe Beans</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            padding: 40px;
+        }
+        h2 {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+        .print-btn {
+            margin-top: 20px;
+            display: block;
+            text-align: center;
+        }
+        @media print {
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>☕ Cafe Beans - Customer Bill</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Item Name</th>
+                <th>Quantity</th>
+                 <th>Price</th>  
+                <th>Total Price</th>
+            </tr>
+        </thead>
+       <tbody>
+    
+ <tr th:each="inv, stat : ${invoiceList}">
+    <td th:text="${stat.index + 1}"></td>
+    <td th:text="${inv.itemName}"></td>
+    <td th:text="${inv.quantity}"></td>
+    <td th:text="'₹ ' + ${inv.price}"></td>
+    <td th:text="'₹ ' + ${inv.quantity * inv.price}"></td>
+</tr>
+   <tr th:if="${orders == null or #lists.isEmpty(orders)}">
+                <td colspan="4" class="text-danger fw-bold">
+                    No Orders Found
+                </td>
+            </tr>
+</tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" class="text-end fw-bold">Grand Total</td>
+                <td class="fw-bold" th:text="'₹ ' + ${grandTotal}">₹0</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <p style="margin-top: 20px;"><strong>Date:</strong> <span th:text="${#dates.format(#dates.createNow(), 'dd-MM-yyyy HH:mm')}"></span></p>
+    <p style="text-align: center; margin-top: 40px;">🙏 Thank you for visiting Cafe Beans!</p>
+
+    <div class="print-btn">
+        <button onclick="window.print()">🖨️ Print Bill</button>
+    </div>
+    <div>
+      <a class="btn btn-primary" href="/Home.html">Back</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Menu - Cafe Beans</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<style>
+body {
+	background: #fef6e4;
+}
+
+.menu-section {
+	padding: 60px 0;
+}
+
+.card {
+	border: none;
+	border-radius: 20px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	transition: transform 0.2s;
+}
+
+.card:hover {
+	transform: scale(1.03);
+}
+
+.card-img-top {
+	height: 290px;
+	width: 100%;
+	object-fit: cover;
+}
+</style>
+<script>
+	function increaseQty(id) {
+		const input = document.getElementById(id);
+		let qty = parseInt(input.value) || 1;
+		input.value = qty + 1;
+	}
+	function decreaseQty(id) {
+		const input = document.getElementById(id);
+		let qty = parseInt(input.value) || 1;
+		input.value = qty > 1 ? qty - 1 : 1;
+	}
+</script>
+</head>
+<body>
+	<nav class="navbar navbar-light bg-light px-4">
+		<a class="navbar-brand fw-bold" href="#">☕ Cafe Beans</a> <a
+			href="/Logout" class="btn btn-outline-danger">Logout</a>
+	</nav>
+	<section class="menu-section text-center">
+		<div class="container">
+			<h2 class="mb-5">Our Menu</h2>
+			<div class="row g-4">
+				<!-- Menu Item Template Start -->
+				<!-- Classic Cappuccino -->
+				<div class="col-md-4">
+					<form action="/Vieworders" method="post">
+						<div class="card h-100 text-center p-2">
+							<img th:src="@{Images/Classic_Cappuccino.jpg}"
+								class="card-img-top" alt="Classic Cappuccino">
+							<div class="card-body">
+								<h5 class="card-title">Classic Cappuccino</h5>
+								<p class="fw-bold">₹120</p>
+								<div
+									class="d-flex justify-content-center align-items-center mb-3">
+									<button type="button" onclick="decreaseQty('qty1')"
+										class="btn btn-sm btn-outline-secondary">-</button>
+									<input type="text" id="qty1" name="quantity" value="1"
+										class="form-control mx-2 text-center" style="width: 50px;"
+										readonly>
+									<button type="button" onclick="increaseQty('qty1')"
+										class="btn btn-sm btn-outline-secondary">+</button>
+								</div>
+								<input type="hidden" name="itemName" value="Classic Cappuccino">
+								<input type="hidden" name="price" value="120">
+								<button type="submit" class="btn btn-sm btn-success">Add
+									to Order</button>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- 2. Butter Croissant -->
+				<div class="col-md-4">
+					<form action="/Vieworders" method="post">
+						<div class="card h-100 text-center p-2">
+							<img th:src="@{Images/Butter_Croissant.jpg}" class="card-img-top"
+								alt="Butter Croissant">
+							<div class="card-body">
+								<h5 class="card-title">Butter Croissant</h5>
+								<p class="fw-bold">₹70</p>
+								<div
+									class="d-flex justify-content-center align-items-center mb-3">
+									<button type="button" onclick="decreaseQty('qty4')"
+										class="btn btn-sm btn-outline-secondary">-</button>
+									<input type="text" id="qty4" name="quantity" value="1"
+										class="form-control mx-2 text-center" style="width: 50px;"
+										readonly>
+									<button type="button" onclick="increaseQty('qty4')"
+										class="btn btn-sm btn-outline-secondary">+</button>
+								</div>
+								<input type="hidden" name="itemName" value="Butter Croissant">
+								<input type="hidden" name="price" value="70">
+								<button type="submit" class="btn btn-sm btn-success">Add
+									to Order</button>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- 3.Vanilla Latte -->
+				<div class="col-md-4">
+					<form action="/Vieworders" method="post">
+						<div class="card h-100 text-center p-2">
+							<img th:src="@{Images/Vanilla_Latte..jpg}" class="card-img-top"
+								alt="Vanilla Latte">
+							<div class="card-body">
+								<h5 class="card-title">Vanilla Latte</h5>
+								<p class="fw-bold">₹140</p>
+								<div
+									class="d-flex justify-content-center align-items-center mb-3">
+									<button type="button" onclick="decreaseQty('qty2')"
+										class="btn btn-sm btn-outline-secondary">-</button>
+									<input type="text" id="qty2" name="quantity" value="1"
+										class="form-control mx-2 text-center" style="width: 50px;"
+										readonly>
+									<button type="button" onclick="increaseQty('qty2')"
+										class="btn btn-sm btn-outline-secondary">+</button>
+								</div>
+								<input type="hidden" name="itemName" value="Vanilla Latte">
+								<input type="hidden" name="price" value="140">
+								<button type="submit" class="btn btn-sm btn-success">Add
+									to Order</button>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!--4. Double Espresso -->
+				<div class="col-md-4">
+					<form action="/Vieworders" method="post">
+						<div class="card h-100 text-center p-2">
+							<img th:src="@{Images/Double_Espresso.jpg}" class="card-img-top"
+								alt="Double Espresso">
+							<div class="card-body">
+								<h5 class="card-title">Double Espresso</h5>
+								<p class="fw-bold">₹100</p>
+								<div
+									class="d-flex justify-content-center align-items-center mb-3">
+									<button type="button" onclick="decreaseQty('qty3')"
+										class="btn btn-sm btn-outline-secondary">-</button>
+									<input type="text" id="qty3" name="quantity" value="1"
+										class="form-control mx-2 text-center" style="width: 50px;"
+										readonly>
+									<button type="button" onclick="increaseQty('qty3')"
+										class="btn btn-sm btn-outline-secondary">+</button>
+								</div>
+								<input type="hidden" name="itemName" value="Double Espresso">
+								<input type="hidden" name="price" value="100">
+								<button type="submit" class="btn btn-sm btn-success">Add
+									to Order</button>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- 5. Blueberry Muffin -->
+				<div class="col-md-4">
+					<form action="/Vieworders" method="post">
+						<div class="card h-100 text-center p-2">
+							<img th:src="@{Images/Blueberry_Muffin.jpg}" class="card-img-top"
+								alt="Blueberry Muffin">
+							<div class="card-body">
+								<h5 class="card-title">Blueberry Muffin</h5>
+								<p class="fw-bold">₹90</p>
+								<div
+									class="d-flex justify-content-center align-items-center mb-3">
+									<button type="button" onclick="decreaseQty('qty5')"
+										class="btn btn-sm btn-outline-secondary">-</button>
+									<input type="text" id="qty5" name="quantity" value="1"
+										class="form-control mx-2 text-center" style="width: 50px;"
+										readonly>
+									<button type="button" onclick="increaseQty('qty5')"
+										class="btn btn-sm btn-outline-secondary">+</button>
+								</div>
+								<input type="hidden" name="itemName" value="Blueberry Muffin">
+								<input type="hidden" name="price" value="90">
+								<button type="submit" class="btn btn-sm btn-success">Add
+									to Order</button>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- 6. Veggie Burger -->
+				<div class="col-md-4">
+					<form action="/Vieworders" method="post">
+						<div class="card h-100 text-center p-2">
+							<img th:src="@{Images/Veggie_Burger.jpg}" class="card-img-top"
+								alt="Veggie Burger">
+							<div class="card-body">
+								<h5 class="card-title">Veggie Burger</h5>
+								<p class="fw-bold">₹160</p>
+								<div
+									class="d-flex justify-content-center align-items-center mb-3">
+									<button type="button" onclick="decreaseQty('qty6')"
+										class="btn btn-sm btn-outline-secondary">-</button>
+									<input type="text" id="qty6" name="quantity" value="1"
+										class="form-control mx-2 text-center" style="width: 50px;"
+										readonly>
+									<button type="button" onclick="increaseQty('qty6')"
+										class="btn btn-sm btn-outline-secondary">+</button>
+								</div>
+								<input type="hidden" name="itemName" value="Veggie Burger">
+								<input type="hidden" name="price" value="160">
+								<button type="submit" class="btn btn-sm btn-success">Add
+									to Order</button>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- 7. Grilled Sandwich -->
+				<div class="col-md-4">
+					<form action="/Vieworders" method="post">
+						<div class="card h-100 text-center p-2">
+							<img th:src="@{Images/Grilled_Sandwich.jpg}" class="card-img-top"
+								alt="Grilled Sandwich">
+							<div class="card-body">
+								<h5 class="card-title">Grilled Sandwich</h5>
+								<p class="fw-bold">₹130</p>
+								<div
+									class="d-flex justify-content-center align-items-center mb-3">
+									<button type="button" onclick="decreaseQty('qty7')"
+										class="btn btn-sm btn-outline-secondary">-</button>
+									<input type="text" id="qty7" name="quantity" value="1"
+										class="form-control mx-2 text-center" style="width: 50px;"
+										readonly>
+									<button type="button" onclick="increaseQty('qty7')"
+										class="btn btn-sm btn-outline-secondary">+</button>
+								</div>
+								<input type="hidden" name="itemName" value="Grilled Sandwich">
+								<input type="hidden" name="price" value="130">
+								<button type="submit" class="btn btn-sm btn-success">Add
+									to Order</button>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- 8. Chocolate Milkshake -->
+				<div class="col-md-4">
+					<form action="/Vieworders" method="post">
+						<div class="card h-100 text-center p-2">
+							<img th:src="@{Images/Chocolate_Milkshake.jpg}"
+								class="card-img-top" alt="Chocolate Milkshake">
+							<div class="card-body">
+								<h5 class="card-title">Chocolate Milkshake</h5>
+								<p class="fw-bold">₹110</p>
+								<div
+									class="d-flex justify-content-center align-items-center mb-3">
+									<button type="button" onclick="decreaseQty('qty8')"
+										class="btn btn-sm btn-outline-secondary">-</button>
+									<input type="text" id="qty8" name="quantity" value="1"
+										class="form-control mx-2 text-center" style="width: 50px;"
+										readonly>
+									<button type="button" onclick="increaseQty('qty8')"
+										class="btn btn-sm btn-outline-secondary">+</button>
+								</div>
+								<input type="hidden" name="itemName" value="Chocolate Milkshake">
+								<input type="hidden" name="price" value="110">
+								<button type="submit" class="btn btn-sm btn-success">Add
+									to Order</button>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- 9. Masala Chai -->
+				<div class="col-md-4">
+					<form action="/Vieworders" method="post">
+						<div class="card h-100 text-center p-2">
+							<img th:src="@{Images/Masala_Chai.jpg}" class="card-img-top"
+								alt="Masala Chai">
+							<div class="card-body">
+								<h5 class="card-title">Masala Chai</h5>
+								<p class="fw-bold">₹60</p>
+								<div
+									class="d-flex justify-content-center align-items-center mb-3">
+									<button type="button" onclick="decreaseQty('qty9')"
+										class="btn btn-sm btn-outline-secondary">-</button>
+									<input type="text" id="qty9" name="quantity" value="1"
+										class="form-control mx-2 text-center" style="width: 50px;"
+										readonly>
+									<button type="button" onclick="increaseQty('qty9')"
+										class="btn btn-sm btn-outline-secondary">+</button>
+								</div>
+								<input type="hidden" name="itemName" value="Masala Chai">
+								<input type="hidden" name="price" value="60">
+								<button type="submit" class="btn btn-sm btn-success">Add
+									to Order</button>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- 10. Creamy White Pasta -->
+				<div class="col-md-4">
+					<form action="/Vieworders" method="post">
+						<div class="card h-100 text-center p-2">
+							<img th:src="@{Images/Creamy_White_Pasta.jpg}"
+								class="card-img-top" alt="Creamy White Pasta">
+							<div class="card-body">
+								<h5 class="card-title">Creamy White Pasta</h5>
+								<p class="fw-bold">₹180</p>
+								<div
+									class="d-flex justify-content-center align-items-center mb-3">
+									<button type="button" onclick="decreaseQty('qty10')"
+										class="btn btn-sm btn-outline-secondary">-</button>
+									<input type="text" id="qty10" name="quantity" value="1"
+										class="form-control mx-2 text-center" style="width: 50px;"
+										readonly>
+									<button type="button" onclick="increaseQty('qty10')"
+										class="btn btn-sm btn-outline-secondary">+</button>
+								</div>
+								<input type="hidden" name="itemName" value="Creamy White Pasta">
+								<input type="hidden" name="price" value="180">
+								<button type="submit" class="btn btn-sm btn-success">Add
+									to Order</button>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- 11. Mocha Frappe -->
+				<div class="col-md-4">
+					<form action="/Vieworders" method="post">
+						<div class="card h-100 text-center p-2">
+							<img th:src="@{Images/Mocha_Frappe.jpg}" class="card-img-top"
+								alt="Mocha Frappe">
+							<div class="card-body">
+								<h5 class="card-title">Mocha Frappe</h5>
+								<p class="fw-bold">₹150</p>
+								<div
+									class="d-flex justify-content-center align-items-center mb-3">
+									<button type="button" onclick="decreaseQty('qty11')"
+										class="btn btn-sm btn-outline-secondary">-</button>
+									<input type="text" id="qty11" name="quantity" value="1"
+										class="form-control mx-2 text-center" style="width: 50px;"
+										readonly>
+									<button type="button" onclick="increaseQty('qty11')"
+										class="btn btn-sm btn-outline-secondary">+</button>
+								</div>
+								<input type="hidden" name="itemName" value="Mocha Frappe">
+								<input type="hidden" name="price" value="150">
+								<button type="submit" class="btn btn-sm btn-success">Add
+									to Order</button>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- 12. Walnut Brownie -->
+				<div class="col-md-4">
+					<form action="/Vieworders" method="post">
+						<div class="card h-100 text-center p-2">
+							<img th:src="@{Images/Walnut_Brownie.jpg}" class="card-img-top"
+								alt="Walnut Brownie">
+							<div class="card-body">
+								<h5 class="card-title">Walnut Brownie</h5>
+								<p class="fw-bold">₹90</p>
+								<div
+									class="d-flex justify-content-center align-items-center mb-3">
+									<button type="button" onclick="decreaseQty('qty12')"
+										class="btn btn-sm btn-outline-secondary">-</button>
+									<input type="text" id="qty12" name="quantity" value="1"
+										class="form-control mx-2 text-center" style="width: 50px;"
+										readonly>
+									<button type="button" onclick="increaseQty('qty12')"
+										class="btn btn-sm btn-outline-secondary">+</button>
+								</div>
+								<input type="hidden" name="itemName" value="Walnut Brownie">
+								<input type="hidden" name="price" value="90">
+								<button type="submit" class="btn btn-sm btn-success">Add
+									to Order</button>
+							</div>
+						</div>
+						<div>
+							<a class="btn btn-light" href="/Home">Back</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

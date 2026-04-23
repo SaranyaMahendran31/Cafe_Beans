@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Staff Scheduling</title>
+
+    <!-- Bootstrap CDN -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+</head>
+<body>
+<nav class="navbar navbar-light bg-light px-4">
+    <span class="navbar-brand fw-bold">☕ Cafe Beans</span>
+    <a href="/Admin" class="btn btn-outline-danger">Back</a>
+</nav>
+
+<div class="container mt-4">
+
+    <h3 class="text-center mb-3">Staff Scheduling</h3>
+
+    <!-- SUCCESS MESSAGE -->
+    <div th:if="${successMessage}" class="alert alert-success text-center">
+        <span th:text="${successMessage}"></span>
+    </div>
+
+    <!-- ERROR MESSAGE -->
+    <div th:if="${errorMessage}" class="alert alert-danger text-center">
+        <span th:text="${errorMessage}"></span>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="card shadow p-4">
+
+        <form th:action="@{/StaffScheduling}"
+              th:object="${StaffScheduling_dto}"
+              method="post">
+
+            <!-- Staff ID -->
+            <div class="mb-3">
+                <label class="form-label">Staff ID</label>
+                <input type="number"
+                       th:field="*{staff_id}"
+                       class="form-control"
+                       required>
+            </div>
+
+            <!-- Shift Date -->
+            <div class="mb-3">
+                <label class="form-label">Shift Date</label>
+                <input type="date"
+                       th:field="*{shift_date}"
+                       class="form-control"
+                       required>
+            </div>
+
+            <!-- Shift Start -->
+            <div class="mb-3">
+                <label class="form-label">Shift Start Time</label>
+                <input type="time"
+                       th:field="*{shift_start}"
+                       class="form-control"
+                       required>
+            </div>
+
+            <!-- Shift End -->
+            <div class="mb-3">
+                <label class="form-label">Shift End Time</label>
+                <input type="time"
+                       th:field="*{shift_end}"
+                       class="form-control"
+                       required>
+            </div>
+
+            <!-- Role -->
+            <div class="mb-3">
+                <label class="form-label">Role</label>
+
+                <select th:field="*{role}" class="form-control" required>
+                    <option value="">-- Select Role --</option>
+                    <option value="Chef">Chef</option>
+                    <option value="Waiter">Waiter</option>
+                    <option value="Cashier">Cashier</option>
+                    <option value="Cleaner">Cleaner</option>
+                    <option value="Manager">Manager</option>
+                </select>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary px-4">
+                    Save Schedule
+                </button>
+                 <a href="/Admin" class="btn btn-outline-dark btn-custom">Back</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

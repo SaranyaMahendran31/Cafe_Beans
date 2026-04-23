@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Café Beans</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background-color:#fff3e0;">
+
+    <nav class="navbar navbar-dark" style="background-color: #6f4e37;">
+        <div class="container-fluid">
+            <span class="navbar-brand">☕ Café Beans Admin</span>
+            <a class="btn btn-light" href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h3 class="text-center">Welcome Admin!</h3>
+
+        <div class="row mt-4">
+
+            <!-- Core Modules -->
+            <div class="col-md-4">
+                <a href="/Addmenu" class="btn btn-outline-primary w-100 mb-3">➕ Add Menu Item</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="/ViewMenu" class="btn btn-outline-info w-100 mb-3">📋 View Menu</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="/Vieworders" class="btn btn-outline-success w-100 mb-3">📦 View Orders</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="/GenerateInvoice" class="btn btn-outline-dark w-100 mb-3">🧾 Generate Invoice</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="/Addstaff" class="btn btn-outline-warning w-100 mb-3">👤 Add Staff</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="/Viewstaff" class="btn btn-outline-secondary w-100 mb-3">👥 View Staff</a>
+            </div>
+
+            <!-- Management Modules (Future / Advanced) -->
+            <div class="col-md-4">
+                <a href="/InventoryManagement" class="btn btn-outline-danger w-100 mb-3">📦 Inventory Management</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="/ServiceReports" class="btn btn-outline-success w-100 mb-3">📊 Sales Reports</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="/OffersDiscounts" class="btn btn-outline-primary w-100 mb-3">🏷️ Offers & Discounts</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="/TableReservation" class="btn btn-outline-info w-100 mb-3">🪑 Table Reservations</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="/StaffScheduling" class="btn btn-outline-warning w-100 mb-3">🗓️ Staff Scheduling</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="/CustomerFeedback" class="btn btn-outline-secondary w-100 mb-3">💬 Customer Feedback</a>
+            </div>
+
+            <!-- Back -->
+            <div class="col-md-12 text-center">
+                <a class="btn btn-light mt-3" href="/Home">⬅ Back</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
